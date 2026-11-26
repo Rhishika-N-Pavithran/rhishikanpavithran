@@ -148,7 +148,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
     document.documentElement.classList.add("reveal-ready");
     const revealTargets = document.querySelectorAll(
-        ".recruiter-stat, .about-highlight, .skill-group, .specialization-card, .timeline-item, .project-card, .education-card"
+        ".about-highlight, .skill-group, .specialization-card, .timeline-item, .project-card, .education-card"
     );
 
     const revealObserver = new IntersectionObserver(
@@ -160,12 +160,17 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
                 }
             });
         },
-        { threshold: 0.12 }
+        { threshold: 0.01, rootMargin: "0px 0px 40px 0px" }
     );
 
     revealTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
         el.classList.add("reveal");
-        revealObserver.observe(el);
+        if (rect.top < window.innerHeight + 40) {
+            el.classList.add("in-view");
+        } else {
+            revealObserver.observe(el);
+        }
     });
 }
 
